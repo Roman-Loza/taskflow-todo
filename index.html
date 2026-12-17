@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Простой и удобный список задач.">
+  <title>Taskflow — список задач</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Taskflow — главная">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>taskflow</span>
+      </a>
+      <span class="local-badge"><span class="status-dot"></span> Сохранение включено</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">ТВОЙ ПРОСТРАНСТВО ДЛЯ ПЛАНОВ</p>
+      <h1>Меньше хаоса.<br><span>Больше сделанного.</span></h1>
+      <p class="subtitle">Записывай задачи, отмечай прогресс и двигайся вперёд — по одной задаче за раз.</p>
+    </section>
+
+    <section class="workspace" aria-label="Список задач">
+      <div class="summary-row">
+        <div>
+          <p class="section-kicker">МОЙ СПИСОК</p>
+          <h2>Задачи <span id="total-count" class="count-pill">0</span></h2>
+        </div>
+        <div class="progress-info">
+          <span id="progress-label">Пока без задач</span>
+          <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <form id="task-form" class="add-form">
+        <label class="sr-only" for="task-input">Новая задача</label>
+        <span class="plus-icon" aria-hidden="true">+</span>
+        <input id="task-input" type="text" maxlength="120" placeholder="Например, закончить тестовое задание..." autocomplete="off">
+        <button type="submit">Добавить <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="form-error" class="form-error" role="alert"></p>
+
+      <div class="list-toolbar">
+        <div class="filters" role="group" aria-label="Фильтр задач">
+          <button class="filter-btn active" data-filter="all" type="button">Все <span id="all-count">0</span></button>
+          <button class="filter-btn" data-filter="active" type="button">Активные</button>
+          <button class="filter-btn" data-filter="completed" type="button">Готово</button>
+        </div>
+        <button id="clear-completed" class="clear-btn" type="button" hidden>Очистить готовые</button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">✳</div>
+        <h3>Здесь пока чистый лист</h3>
+        <p>Добавь первую задачу — и начнём наводить порядок.</p>
+      </div>
+
+      <footer class="list-footer">
+        <span id="remaining-count">0 задач осталось</span>
+        <span><kbd>Enter</kbd> чтобы добавить задачу</span>
+      </footer>
+    </section>
+
+    <footer class="page-footer">
+      <span>Сделано, чтобы дела двигались.</span>
+      <span>Данные хранятся в этом браузере <span class="heart">♥</span></span>
+    </footer>
+  </main>
+</body>
+</html>
